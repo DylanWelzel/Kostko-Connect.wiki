@@ -9,58 +9,29 @@
 | username        | string    | not null, unique      |
 | email           | string    | not null, unique      |
 | hashed_password | string    | not null              |
-| profile_picture | string    | not null              |
-| status          | string    | not null              |
-
-## groups
-| column | data type | details               |
-|--------|-----------|-----------------------|
-| id          | integer   | not null, primary key |
-| channel_id  | integer  | not null, foreign key     |
-| user_id     | integer  | not null, foreign key     |
-
-* `channel_id` references `channels` table
-* `user_id` references `users` table
 
 
-## members
-| column    | data type | details               |
-|-----------|-----------|-----------------------|
-| id        | integer   | not null, primary key |
-| org_id  | integer  | not null, foreign key    |
-| user_id     | integer  | not null, foreign key     |
 
-* `org_id` references `organizations` table
-* `user_id` references `users` table
-
-## channels
+## tickets
 | column      | data type | details               |
 |-------------|-----------|-----------------------|
 | id          | integer   | not null, primary key |
-| name        | string    | not null     |
-| org_id      | integer   | not null, foreign key     |
+| item_name        | string    | not null     |
+| location        | string    | not null     |
+| description        | string    | not null     |
+| department_id      | integer   | not null, foreign key     |
+| owner_id      | integer   | not null, foreign key     |
 
-* `org_id` references `organizations` table
+* `department_id` references `departments` table
+* `owner_id` references `users` table
 
-## organizations
+
+## departments
 | column      | data type | details               |
 |-------------|-----------|-----------------------|
 | id          | integer   | not null, primary key |
 | name        | string    | not null              |
-| owner_id    | integer   | not null, foreign key |
 
-* `owner_id` references `users` table
-
-## direct_messages
-| column      | data type | details               |
-|-------------|-----------|-----------------------|
-| id          | integer   | not null, primary key |
-| content     | string    | not null              |
-| owner_id    | integer   | not null, foreign key |
-| org_id      | integer   | not null, foreign key |
-
-* `owner_id` references `users` table
-* `org_id` references `organizations` table
 
 ## messages
 | column      | data type | details               |
@@ -68,7 +39,7 @@
 | id          | integer   | not null, primary key |
 | content     | string    | not null              |
 | owner_id    | integer   | not null, foreign key |
-| channel_id  | integer   | not null, foreign key |
+| ticket_id      | integer   | not null, foreign key |
 
 * `owner_id` references `users` table
-* `channel_id` references `channels` table
+* `ticket_id` references `tickets` table
