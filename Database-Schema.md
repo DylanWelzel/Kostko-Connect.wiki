@@ -1,5 +1,5 @@
 # Database Schema
-![Database Diagram](https://github.com/Felmallakh/connect-team/blob/main/Database%20Schema.png)
+![Database Diagram](https://github.com/DylanWelzel/Costco-Connect/blob/main/react-app/public/Screen%20Shot%202022-01-18%20at%2011.22.50%20AM.png)
 
 ## users
 | column          | data type | details               |
