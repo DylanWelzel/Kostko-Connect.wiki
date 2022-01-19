@@ -19,6 +19,7 @@
 -
     **As a logged in user I will be able to:**
     -   Create new department.
+    -   Read a list of existing departments.    
     -   Edit department name `/departments/$departmentId`.
     -   User can delete a department.    
 
@@ -26,6 +27,7 @@
 -
     **As a logged in user I will be able to:**
     -   Create my own ticket inside a department.
+    -   Read a list of existing tickets.    
     -   Edit my own ticket info.
     -   Delete my own ticket.
 
